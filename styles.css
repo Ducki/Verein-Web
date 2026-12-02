@@ -113,12 +113,37 @@ body {
     border-bottom: var(--border-thick);
 }
 
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    /* Inhalt auf max. 64rem begrenzen, wie der Rest der Seite */
+    padding-inline: max(2rem, calc((100% - 64rem) / 2));
+}
+
+.header-logo {
+    display: block;
+    flex-shrink: 0;
+    line-height: 0;
+}
+
+/* Globalen Link-Hover (Hintergrund) für das Logo deaktivieren */
+.header-logo:hover {
+    background: none;
+}
+
+.header-logo img {
+    display: block;
+    height: 3.5rem;
+    width: auto;
+}
+
 .navbar {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     gap: 0.5rem;
-    max-width: 64rem;
-    margin: 0 auto;
     flex-wrap: wrap;
 }
 
@@ -959,7 +984,17 @@ a:hover {
    ---------------------------------------- */
 
 @media (max-width: 640px) {
+    .header {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .header-logo img {
+        height: 3rem;
+    }
+
     .navbar {
+        justify-content: center;
         gap: 0.35rem;
     }
 
