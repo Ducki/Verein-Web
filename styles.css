@@ -668,6 +668,24 @@ a:hover {
 }
 
 /* ----------------------------------------
+   Hinweis: weitere Veranstaltungen folgen
+   ---------------------------------------- */
+
+.events-more-note {
+    margin-top: 2rem;
+    padding: 0.9rem 1.25rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    color: light-dark(var(--text-light-muted), var(--text-dark-muted));
+    border: 2px dashed light-dark(#ccc, #444);
+}
+
+/* ----------------------------------------
    Kanal-Hinweis (z. B. WhatsApp)
    ---------------------------------------- */
 
