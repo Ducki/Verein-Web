@@ -77,6 +77,10 @@
     /* Abgeleitete Flächen */
     --page-bg: light-dark(var(--page-light-bg), var(--page-dark-bg));
     --card-bg: light-dark(var(--card-light-bg), var(--card-dark-bg));
+    /* Karten: ganz leichter Verlauf, oben heller (Plastizität) */
+    --card-surface: linear-gradient(180deg,
+        light-dark(#ffffff, #1d2731) 0%,
+        light-dark(#f5f7f6, var(--card-dark-bg)) 100%);
     --text: light-dark(var(--text-light), var(--text-dark));
     --text-muted: light-dark(var(--text-light-muted), var(--text-dark-muted));
     --tint: light-dark(#e8f7f6, #1b2b33);          /* zarter Türkis-Ton */
@@ -371,7 +375,7 @@ a:hover {
 }
 
 .content-card {
-    background: var(--card-bg);
+    background: var(--card-surface);
     border: var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
@@ -465,7 +469,7 @@ a:hover {
 }
 
 .event-card {
-    background: var(--card-bg);
+    background: var(--card-surface);
     border: var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
@@ -739,7 +743,7 @@ a.event-link:hover {
 }
 
 .event-detail-card {
-    background: var(--card-bg);
+    background: var(--card-surface);
     border: var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
@@ -830,7 +834,7 @@ a.event-link:hover {
 }
 
 .dj-card {
-    background: var(--card-bg);
+    background: var(--card-surface);
     border: var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
