@@ -92,6 +92,9 @@
     --text-inset: 0 1px 0 light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1)),
                   0 -1px 0 light-dark(rgba(13, 31, 45, 0.18), rgba(0, 0, 0, 0.7));
 
+    /* Lichtkante: feine Innenlinie am oberen Rand der Karten */
+    --edge-light: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.07));
+
     /* Weiche Schatten */
     --shadow-sm: 0 1px 2px light-dark(rgba(13, 31, 45, 0.06), rgba(0, 0, 0, 0.3));
     --shadow: 0 1px 3px light-dark(rgba(13, 31, 45, 0.06), rgba(0, 0, 0, 0.3)),
@@ -405,7 +408,7 @@ a:hover {
     background: var(--card-surface);
     border: var(--border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
+    box-shadow: var(--edge-light), var(--shadow);
     padding: 2rem 2.5rem;
     max-width: 38rem;
     margin-top: 1.5rem;
@@ -499,7 +502,7 @@ a:hover {
     background: var(--card-surface);
     border: var(--border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--edge-light), var(--shadow-sm);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -508,7 +511,7 @@ a:hover {
 
 .event-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--edge-light), var(--shadow-hover);
 }
 
 .event-card-header {
@@ -773,7 +776,7 @@ a.event-link:hover {
     background: var(--card-surface);
     border: var(--border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
+    box-shadow: var(--edge-light), var(--shadow);
     padding: 2rem;
     width: 100%;
     margin-bottom: 2.5rem;
@@ -864,7 +867,7 @@ a.event-link:hover {
     background: var(--card-surface);
     border: var(--border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--edge-light), var(--shadow-sm);
     padding: 1.75rem 1.5rem;
     text-align: center;
     transition: box-shadow 0.2s ease, transform 0.2s ease;
@@ -872,7 +875,7 @@ a.event-link:hover {
 
 .dj-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--edge-light), var(--shadow-hover);
 }
 
 .dj-avatar {
