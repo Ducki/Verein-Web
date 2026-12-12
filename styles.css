@@ -407,7 +407,7 @@ a:hover {
 
 .content-card {
     background: var(--card-surface);
-    border: var(--border);
+    border: none; /* Kanten kommen aus --edge-light, sonst doppelter Rahmen */
     border-radius: var(--radius-lg);
     box-shadow: var(--edge-light), var(--shadow);
     padding: 2rem 2.5rem;
@@ -501,7 +501,7 @@ a:hover {
 
 .event-card {
     background: var(--card-surface);
-    border: var(--border);
+    border: none; /* Kanten kommen aus --edge-light, sonst doppelter Rahmen */
     border-radius: var(--radius);
     box-shadow: var(--edge-light), var(--shadow-sm);
     display: flex;
@@ -775,7 +775,7 @@ a.event-link:hover {
 
 .event-detail-card {
     background: var(--card-surface);
-    border: var(--border);
+    border: none; /* Kanten kommen aus --edge-light, sonst doppelter Rahmen */
     border-radius: var(--radius-lg);
     box-shadow: var(--edge-light), var(--shadow);
     padding: 2rem;
@@ -866,7 +866,7 @@ a.event-link:hover {
 
 .dj-card {
     background: var(--card-surface);
-    border: var(--border);
+    border: none; /* Kanten kommen aus --edge-light, sonst doppelter Rahmen */
     border-radius: var(--radius);
     box-shadow: var(--edge-light), var(--shadow-sm);
     padding: 1.75rem 1.5rem;
