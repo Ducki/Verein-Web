@@ -836,7 +836,7 @@ a.event-link:hover {
 
 .event-detail-description {
     font-size: 1.05rem;
-    line-height: 1.7;
+    line-height: 1.6;
     color: var(--text);
     padding: 1.25rem 1.5rem;
     background: var(--tint);
@@ -919,7 +919,7 @@ a.event-link:hover {
 .dj-description {
     font-size: 0.9rem;
     color: var(--text-muted);
-    line-height: 1.55;
+    line-height: 1.4;
 }
 
 /* ----------------------------------------
