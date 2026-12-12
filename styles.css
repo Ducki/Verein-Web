@@ -212,12 +212,17 @@ body {
 .navbar a:hover {
     background: rgba(255, 255, 255, 0.35);
     color: var(--pure-black);
+    /* leicht eingedrückt */
+    box-shadow: inset 0 1px 2px rgba(13, 31, 45, 0.15), 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .navbar a.active {
     background: var(--off-white);
     color: var(--pure-black);
     font-weight: 700;
+    /* Pille wie eingestanzt: Innenschatten oben, Lichtkante unten */
+    box-shadow: inset 0 2px 4px light-dark(rgba(13, 31, 45, 0.3), rgba(0, 0, 0, 0.75)),
+                0 1px 0 rgba(255, 255, 255, 0.5);
     text-shadow: var(--text-inset);
 }
 
