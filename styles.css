@@ -77,6 +77,10 @@
     /* Abgeleitete Flächen */
     --page-bg: light-dark(var(--page-light-bg), var(--page-dark-bg));
     --card-bg: light-dark(var(--card-light-bg), var(--card-dark-bg));
+    /* Karten: ganz leichter Verlauf, oben heller (Plastizität) */
+    --card-surface: linear-gradient(180deg,
+        light-dark(#ffffff, #1d2731) 0%,
+        light-dark(#f5f7f6, var(--card-dark-bg)) 100%);
     --text: light-dark(var(--text-light), var(--text-dark));
     --text-muted: light-dark(var(--text-light-muted), var(--text-dark-muted));
     --tint: light-dark(#e8f7f6, #1b2b33);          /* zarter Türkis-Ton */
@@ -84,11 +88,20 @@
     --link: light-dark(var(--deep-blue), var(--turquoise));
     --accent: light-dark(var(--turquoise-dark), var(--turquoise));
 
+    /* Letterpress: Text wirkt eingestanzt (Lichtkante unten, Schattenkante oben) */
+    --text-inset: 0 1px 0 light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1)),
+                  0 -1px 0 light-dark(rgba(13, 31, 45, 0.18), rgba(0, 0, 0, 0.7));
+
+    /* Kanten der Karten: Lichtkante oben, dunkle Kante unten (feine Innenlinien) */
+    --edge-light: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.07)),
+                  inset 0 -1px 0 light-dark(rgba(13, 31, 45, 0.3), rgba(0, 0, 0, 0.7));
+
     /* Weiche Schatten */
-    --shadow-sm: 0 1px 2px light-dark(rgba(13, 31, 45, 0.06), rgba(0, 0, 0, 0.3));
-    --shadow: 0 1px 3px light-dark(rgba(13, 31, 45, 0.06), rgba(0, 0, 0, 0.3)),
-              0 4px 16px light-dark(rgba(13, 31, 45, 0.06), rgba(0, 0, 0, 0.25));
-    --shadow-hover: 0 2px 6px light-dark(rgba(13, 31, 45, 0.08), rgba(0, 0, 0, 0.35)),
+    --shadow-sm: 0 1px 3px light-dark(rgba(13, 31, 45, 0.11), rgba(0, 0, 0, 0.4)),
+                 0 2px 8px light-dark(rgba(13, 31, 45, 0.06), rgba(0, 0, 0, 0.2));
+    --shadow: 0 1px 3px light-dark(rgba(13, 31, 45, 0.11), rgba(0, 0, 0, 0.4)),
+              0 4px 16px light-dark(rgba(13, 31, 45, 0.1), rgba(0, 0, 0, 0.35));
+    --shadow-hover: 0 2px 6px light-dark(rgba(13, 31, 45, 0.13), rgba(0, 0, 0, 0.45)),
                     0 12px 28px light-dark(rgba(13, 31, 45, 0.1), rgba(0, 0, 0, 0.3));
 
     /* Dünne Rahmen & Rundungen */
@@ -118,9 +131,25 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    background: var(--page-bg);
+    background-color: var(--page-bg);
+    background-image: url('./45degreee_fabric.png');
+    background-repeat: repeat;
     color: var(--text);
     -webkit-font-smoothing: antialiased;
+}
+
+/* Überschriften: eingestanzter Text-Effekt */
+.hero-title,
+.page-title,
+.section-title,
+.event-title,
+.event-detail-title,
+.channel-callout-title,
+.dj-name,
+.prose h1,
+.prose h2,
+.prose h3 {
+    text-shadow: var(--text-inset);
 }
 
 /* ----------------------------------------
@@ -137,7 +166,13 @@ body {
     padding-block: 0.9rem;
     /* Inhalt auf max. 64rem begrenzen, wie der Rest der Seite */
     padding-inline: max(2rem, calc((100% - 64rem) / 2));
-    background: var(--turquoise);
+    /* leichter Verlauf, oben heller */
+    background: linear-gradient(180deg, color-mix(in srgb, var(--turquoise), white 12%) 0%, var(--turquoise) 100%);
+    /* Schatten nach unten, damit die Textur plastisch wirkt; z-index, damit er über dem Hero liegt */
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 2px 4px light-dark(rgba(13, 31, 45, 0.12), rgba(0, 0, 0, 0.4)),
+                0 4px 14px light-dark(rgba(13, 31, 45, 0.1), rgba(0, 0, 0, 0.35));
 }
 
 .header-logo {
@@ -174,18 +209,26 @@ body {
     padding: 0.45rem 0.95rem;
     border-radius: var(--radius-pill);
     background: transparent;
+    /* Letterpress auf Türkis (in beiden Modi gleich, der Header bleibt türkis) */
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5), 0 -1px 0 rgba(13, 31, 45, 0.2);
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .navbar a:hover {
     background: rgba(255, 255, 255, 0.35);
     color: var(--pure-black);
+    /* leicht eingedrückt */
+    box-shadow: inset 0 1px 1px rgba(13, 31, 45, 0.1), 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .navbar a.active {
     background: var(--off-white);
     color: var(--pure-black);
     font-weight: 700;
+    /* Pille wie eingestanzt: Innenschatten oben, Lichtkante unten */
+    box-shadow: inset 0 1px 2px light-dark(rgba(13, 31, 45, 0.18), rgba(0, 0, 0, 0.5)),
+                0 1px 0 rgba(255, 255, 255, 0.5);
+    text-shadow: var(--text-inset);
 }
 
 /* ----------------------------------------
@@ -321,7 +364,7 @@ a:hover {
     align-items: center;
     padding: 4rem 1.5rem;
     text-align: center;
-    background: linear-gradient(180deg, var(--tint) 0%, var(--page-bg) 60%);
+    background: linear-gradient(180deg, var(--tint) 0%, transparent 60%);
 }
 
 .logo-wrapper {
@@ -364,10 +407,10 @@ a:hover {
 }
 
 .content-card {
-    background: var(--card-bg);
-    border: var(--border);
+    background: var(--card-surface);
+    border: none; /* Kanten kommen aus --edge-light, sonst doppelter Rahmen */
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
+    box-shadow: var(--edge-light), var(--shadow);
     padding: 2rem 2.5rem;
     max-width: 38rem;
     margin-top: 1.5rem;
@@ -458,10 +501,10 @@ a:hover {
 }
 
 .event-card {
-    background: var(--card-bg);
-    border: var(--border);
+    background: var(--card-surface);
+    border: none; /* Kanten kommen aus --edge-light, sonst doppelter Rahmen */
     border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--edge-light), var(--shadow-sm);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -470,7 +513,7 @@ a:hover {
 
 .event-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--edge-light), var(--shadow-hover);
 }
 
 .event-card-header {
@@ -732,10 +775,10 @@ a.event-link:hover {
 }
 
 .event-detail-card {
-    background: var(--card-bg);
-    border: var(--border);
+    background: var(--card-surface);
+    border: none; /* Kanten kommen aus --edge-light, sonst doppelter Rahmen */
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
+    box-shadow: var(--edge-light), var(--shadow);
     padding: 2rem;
     width: 100%;
     margin-bottom: 2.5rem;
@@ -823,10 +866,10 @@ a.event-link:hover {
 }
 
 .dj-card {
-    background: var(--card-bg);
-    border: var(--border);
+    background: var(--card-surface);
+    border: none; /* Kanten kommen aus --edge-light, sonst doppelter Rahmen */
     border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--edge-light), var(--shadow-sm);
     padding: 1.75rem 1.5rem;
     text-align: center;
     transition: box-shadow 0.2s ease, transform 0.2s ease;
@@ -834,7 +877,7 @@ a.event-link:hover {
 
 .dj-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--edge-light), var(--shadow-hover);
 }
 
 .dj-avatar {
@@ -1001,6 +1044,11 @@ a.back-link:hover {
    ---------------------------------------- */
 
 @media (prefers-color-scheme: dark) {
+    /* Seitenhintergrund: dunkles Pattern (Cards bleiben deckend) */
+    body {
+        background-image: url('./binding_dark.png');
+    }
+
     /* Header bleibt türkis (schwarzes Logo); aktiver Menüpunkt dunkel */
     .navbar a.active {
         background: var(--pure-black);
@@ -1017,6 +1065,6 @@ a.back-link:hover {
     }
 
     .hero {
-        background: linear-gradient(180deg, #13222a 0%, var(--page-dark-bg) 60%);
+        background: linear-gradient(180deg, #13222a 0%, transparent 60%);
     }
 }
