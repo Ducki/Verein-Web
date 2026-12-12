@@ -92,8 +92,9 @@
     --text-inset: 0 1px 0 light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1)),
                   0 -1px 0 light-dark(rgba(13, 31, 45, 0.18), rgba(0, 0, 0, 0.7));
 
-    /* Lichtkante: feine Innenlinie am oberen Rand der Karten */
-    --edge-light: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.07));
+    /* Kanten der Karten: Lichtkante oben, dunkle Kante unten (feine Innenlinien) */
+    --edge-light: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.07)),
+                  inset 0 -1px 0 light-dark(rgba(13, 31, 45, 0.08), rgba(0, 0, 0, 0.35));
 
     /* Weiche Schatten */
     --shadow-sm: 0 1px 2px light-dark(rgba(13, 31, 45, 0.06), rgba(0, 0, 0, 0.3));
