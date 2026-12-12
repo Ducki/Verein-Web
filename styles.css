@@ -120,7 +120,11 @@ body {
     /* Inhalt auf max. 64rem begrenzen, wie der Rest der Seite */
     padding-inline: max(2rem, calc((100% - 64rem) / 2));
 
-    background: linear-gradient(180deg, color-mix(in srgb, var(--turquoise), white 12%) 0%, var(--turquoise) 100%);
+    /* Gedämpfteres Türkis als --turquoise, im Dunkelmodus ein tiefes Petrol */
+    --header-bg: light-dark(var(--turquoise-deep), #173c3e);
+    --header-text: light-dark(var(--pure-black), var(--text-dark));
+    --header-bg-top: light-dark(color-mix(in srgb, var(--turquoise-deep), white 12%), #1c4547);
+    background: linear-gradient(180deg, var(--header-bg-top) 0%, var(--header-bg) 100%);
 
     position: relative;
     z-index: 1;
@@ -145,6 +149,13 @@ body {
     width: auto;
 }
 
+/* Schwarzes Logo auf dunklem Header hell darstellen */
+@media (prefers-color-scheme: dark) {
+    .header-logo img {
+        filter: invert(1) brightness(0.88);
+    }
+}
+
 .navbar {
     display: flex;
     justify-content: flex-end;
@@ -158,26 +169,29 @@ body {
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 500;
-    color: var(--pure-black);
+    color: var(--header-text);
     padding: 0.45rem 0.95rem;
     border-radius: var(--radius-pill);
     background: transparent;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5), 0 -1px 0 rgba(13, 31, 45, 0.2);
+    /* Letterpress: heller Schein unten, dunkle Kante oben (wie --text-inset, nur dezenter) */
+    text-shadow: 0 1px 0 light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.07)),
+                 0 -1px 0 light-dark(rgba(13, 31, 45, 0.1), rgba(0, 0, 0, 0.5));
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .navbar a:hover {
-    background: rgba(255, 255, 255, 0.35);
-    color: var(--pure-black);
-    box-shadow: inset 0 1px 1px rgba(13, 31, 45, 0.1), 0 1px 0 rgba(255, 255, 255, 0.35);
+    background: light-dark(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08));
+    color: var(--header-text);
+    box-shadow: inset 0 1px 1px light-dark(rgba(13, 31, 45, 0.1), rgba(0, 0, 0, 0.3)),
+                0 1px 0 light-dark(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.06));
 }
 
 .navbar a.active {
-    background: var(--off-white);
-    color: var(--pure-black);
+    background: light-dark(var(--off-white), var(--page-dark-bg));
+    color: var(--header-text);
     font-weight: 700;
     box-shadow: inset 0 1px 2px light-dark(rgba(13, 31, 45, 0.18), rgba(0, 0, 0, 0.5)),
-                0 1px 0 rgba(255, 255, 255, 0.5);
+                0 1px 0 light-dark(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08));
     text-shadow: var(--text-inset);
 }
 
@@ -222,7 +236,7 @@ a:link, a:visited {
 }
 
 a:hover {
-    color: var(--accent);
+    color: var(--coral);
     text-decoration-thickness: 2px;
 }
 
@@ -587,27 +601,46 @@ a:hover {
     flex-shrink: 0;
 }
 
-/* Button-Stil (auch für Kanal-Hinweis) */
+
 .event-link,
 a.event-link:link,
-a.event-link:visited {
+a.event-link:visited,
+.back-link,
+a.back-link:link,
+a.back-link:visited {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
     font-size: 0.9rem;
     font-weight: 500;
-    color: var(--off-white);
-    background: var(--turquoise-dark);
+    color: light-dark(var(--off-white), var(--text-dark));
+    /* Im Dunkelmodus abgedunkeltes Blau, damit der Button nicht zu sehr hervorsticht */
+    background-color: light-dark(var(--turquoise-dark), hsl(from var(--turquoise-dark) h s calc(l - 13)));
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%);
     text-decoration: none;
     padding: 0.5rem 1.1rem;
     border-radius: var(--radius-pill);
     white-space: nowrap;
-    transition: background-color 0.15s ease;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+                0 1px 2px light-dark(rgba(13, 31, 45, 0.38), rgba(0, 0, 0, 0.5)),
+                0 2px 5px light-dark(rgba(13, 31, 45, 0.28), rgba(0, 0, 0, 0.25));
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-a.event-link:hover {
-    background: var(--deep-blue);
+a.event-link:hover,
+a.back-link:hover {
+    background-color: var(--deep-blue);
     color: var(--off-white);
+}
+
+/* Beim Klicken eingedrückt */
+a.event-link:active,
+a.back-link:active {
+    background-image: none;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3),
+                0 1px 0 light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.05));
 }
 
 .event-link svg {
@@ -650,8 +683,13 @@ a.event-link:hover {
     display: flex;
     gap: 1.25rem;
     align-items: center;
-    background: var(--tint);
+    /* Eingelassen statt schwebend: Gegenstück zu den Karten.
+       Im Dunkelmodus dunkler als die Seite, sonst wirkt es nicht vertieft. */
+    background: light-dark(var(--tint), #0a1215);
     border-radius: var(--radius);
+    box-shadow: inset 0 2px 8px light-dark(rgba(13, 31, 45, 0.16), rgba(0, 0, 0, 0.6)),
+                inset 0 1px 2px light-dark(rgba(13, 31, 45, 0.14), rgba(0, 0, 0, 0.5)),
+                0 1px 0 light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.06));
 }
 
 .channel-callout-icon {
@@ -876,27 +914,13 @@ a.event-link:hover {
    Back Link
    ---------------------------------------- */
 
+/* Aussehen kommt vom Button-Stil (.event-link), hier nur etwas größer */
 .back-link,
 a.back-link:link,
 a.back-link:visited {
-    display: inline-flex;
-    align-items: center;
     gap: 0.5rem;
     font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--text);
-    text-decoration: none;
     padding: 0.55rem 1.15rem;
-    border: var(--border);
-    border-radius: var(--radius-pill);
-    background: var(--card-bg);
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-a.back-link:hover {
-    background: var(--tint);
-    border-color: var(--turquoise);
-    color: var(--text);
 }
 
 /* ----------------------------------------
