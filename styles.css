@@ -143,7 +143,8 @@ body {
     padding-block: 0.9rem;
     /* Inhalt auf max. 64rem begrenzen, wie der Rest der Seite */
     padding-inline: max(2rem, calc((100% - 64rem) / 2));
-    background: var(--turquoise);
+    /* leichter Verlauf, oben heller */
+    background: linear-gradient(180deg, color-mix(in srgb, var(--turquoise), white 12%) 0%, var(--turquoise) 100%);
     /* Schatten nach unten, damit die Textur plastisch wirkt; z-index, damit er über dem Hero liegt */
     position: relative;
     z-index: 1;
