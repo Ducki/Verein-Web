@@ -1,57 +1,11 @@
-/* ========================================
-   Sprötau Begeistert e.V. - Ruhiges Design
-   ======================================== */
-
-@font-face {
-    font-family: 'Space Grotesk';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url('./fonts/space-grotesk-v22-latin-regular.woff2') format('woff2');
-}
-
-@font-face {
-    font-family: 'Space Grotesk';
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: url('./fonts/space-grotesk-v22-latin-500.woff2') format('woff2');
-}
-
-@font-face {
-    font-family: 'Space Grotesk';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url('./fonts/space-grotesk-v22-latin-700.woff2') format('woff2');
-}
-
-@font-face {
-    font-family: 'Space Mono';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url('./fonts/space-mono-v17-latin-regular.woff2') format('woff2');
-}
-
-@font-face {
-    font-family: 'Space Mono';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url('./fonts/space-mono-v17-latin-700.woff2') format('woff2');
-}
-
-
 :root {
     color-scheme: light dark;
 
-    /* Schriften: Grotesk für alles, Mono nur noch für kleine Labels */
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'Space Grotesk', system-ui, sans-serif;
-    --font-mono: 'Space Mono', ui-monospace, monospace;
+    --font-display:  system-ui, sans-serif;
+    --font-body: system-ui, sans-serif;
+    --font-mono: ui-monospace, monospace;
 
-    /* Vereinsfarben (unverändert) */
+    /* Vereinsfarben */
     --turquoise: #2cc3bb;
     --turquoise-deep: #1a9e97;
     --turquoise-dark: #127a75;
@@ -77,7 +31,7 @@
     /* Abgeleitete Flächen */
     --page-bg: light-dark(var(--page-light-bg), var(--page-dark-bg));
     --card-bg: light-dark(var(--card-light-bg), var(--card-dark-bg));
-    /* Karten: ganz leichter Verlauf, oben heller (Plastizität) */
+
     --card-surface: linear-gradient(180deg,
         light-dark(#ffffff, #1d2731) 0%,
         light-dark(#f5f7f6, var(--card-dark-bg)) 100%);
@@ -88,15 +42,15 @@
     --link: light-dark(var(--deep-blue), var(--turquoise));
     --accent: light-dark(var(--turquoise-dark), var(--turquoise));
 
-    /* Letterpress: Text wirkt eingestanzt (Lichtkante unten, Schattenkante oben) */
+
     --text-inset: 0 1px 0 light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1)),
                   0 -1px 0 light-dark(rgba(13, 31, 45, 0.18), rgba(0, 0, 0, 0.7));
 
-    /* Kanten der Karten: Lichtkante oben, dunkle Kante unten (feine Innenlinien) */
+
     --edge-light: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.07)),
                   inset 0 -1px 0 light-dark(rgba(13, 31, 45, 0.3), rgba(0, 0, 0, 0.7));
 
-    /* Weiche Schatten */
+
     --shadow-sm: 0 1px 3px light-dark(rgba(13, 31, 45, 0.11), rgba(0, 0, 0, 0.4)),
                  0 2px 8px light-dark(rgba(13, 31, 45, 0.06), rgba(0, 0, 0, 0.2));
     --shadow: 0 1px 3px light-dark(rgba(13, 31, 45, 0.11), rgba(0, 0, 0, 0.4)),
@@ -104,7 +58,6 @@
     --shadow-hover: 0 2px 6px light-dark(rgba(13, 31, 45, 0.13), rgba(0, 0, 0, 0.45)),
                     0 12px 28px light-dark(rgba(13, 31, 45, 0.1), rgba(0, 0, 0, 0.3));
 
-    /* Dünne Rahmen & Rundungen */
     --border-color: light-dark(rgba(13, 31, 45, 0.1), rgba(255, 255, 255, 0.08));
     --border: 1px solid var(--border-color);
     --radius-sm: 6px;
@@ -166,9 +119,9 @@ body {
     padding-block: 0.9rem;
     /* Inhalt auf max. 64rem begrenzen, wie der Rest der Seite */
     padding-inline: max(2rem, calc((100% - 64rem) / 2));
-    /* leichter Verlauf, oben heller */
+
     background: linear-gradient(180deg, color-mix(in srgb, var(--turquoise), white 12%) 0%, var(--turquoise) 100%);
-    /* Schatten nach unten, damit die Textur plastisch wirkt; z-index, damit er über dem Hero liegt */
+
     position: relative;
     z-index: 1;
     box-shadow: 0 2px 4px light-dark(rgba(13, 31, 45, 0.12), rgba(0, 0, 0, 0.4)),
@@ -209,7 +162,6 @@ body {
     padding: 0.45rem 0.95rem;
     border-radius: var(--radius-pill);
     background: transparent;
-    /* Letterpress auf Türkis (in beiden Modi gleich, der Header bleibt türkis) */
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5), 0 -1px 0 rgba(13, 31, 45, 0.2);
     transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -217,7 +169,6 @@ body {
 .navbar a:hover {
     background: rgba(255, 255, 255, 0.35);
     color: var(--pure-black);
-    /* leicht eingedrückt */
     box-shadow: inset 0 1px 1px rgba(13, 31, 45, 0.1), 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
@@ -225,7 +176,6 @@ body {
     background: var(--off-white);
     color: var(--pure-black);
     font-weight: 700;
-    /* Pille wie eingestanzt: Innenschatten oben, Lichtkante unten */
     box-shadow: inset 0 1px 2px light-dark(rgba(13, 31, 45, 0.18), rgba(0, 0, 0, 0.5)),
                 0 1px 0 rgba(255, 255, 255, 0.5);
     text-shadow: var(--text-inset);
@@ -838,9 +788,9 @@ a.event-link:hover {
     font-size: 1.05rem;
     line-height: 1.6;
     color: var(--text);
-    padding: 1.25rem 1.5rem;
+    /*padding: 1.25rem 1.5rem;
     background: var(--tint);
-    border-radius: var(--radius);
+    border-radius: var(--radius);*/
 }
 
 .section-title {
