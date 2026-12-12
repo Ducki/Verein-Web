@@ -204,6 +204,8 @@ body {
     padding: 0.45rem 0.95rem;
     border-radius: var(--radius-pill);
     background: transparent;
+    /* Letterpress auf Türkis (in beiden Modi gleich, der Header bleibt türkis) */
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5), 0 -1px 0 rgba(13, 31, 45, 0.2);
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -216,6 +218,7 @@ body {
     background: var(--off-white);
     color: var(--pure-black);
     font-weight: 700;
+    text-shadow: var(--text-inset);
 }
 
 /* ----------------------------------------
