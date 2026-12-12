@@ -118,7 +118,9 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    background: var(--page-bg);
+    background-color: var(--page-bg);
+    background-image: url('./handmadepaper.png');
+    background-repeat: repeat;
     color: var(--text);
     -webkit-font-smoothing: antialiased;
 }
@@ -321,7 +323,7 @@ a:hover {
     align-items: center;
     padding: 4rem 1.5rem;
     text-align: center;
-    background: linear-gradient(180deg, var(--tint) 0%, var(--page-bg) 60%);
+    background: linear-gradient(180deg, var(--tint) 0%, transparent 60%);
 }
 
 .logo-wrapper {
@@ -1001,6 +1003,11 @@ a.back-link:hover {
    ---------------------------------------- */
 
 @media (prefers-color-scheme: dark) {
+    /* Seitenhintergrund: dunkles Pattern (Cards bleiben deckend) */
+    body {
+        background-image: url('./binding_dark.png');
+    }
+
     /* Header bleibt türkis (schwarzes Logo); aktiver Menüpunkt dunkel */
     .navbar a.active {
         background: var(--pure-black);
@@ -1017,6 +1024,6 @@ a.back-link:hover {
     }
 
     .hero {
-        background: linear-gradient(180deg, #13222a 0%, var(--page-dark-bg) 60%);
+        background: linear-gradient(180deg, #13222a 0%, transparent 60%);
     }
 }
