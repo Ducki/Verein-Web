@@ -614,7 +614,6 @@ a.back-link:visited {
     font-size: 0.9rem;
     font-weight: 500;
     color: light-dark(var(--off-white), var(--text-dark));
-    /* Im Dunkelmodus abgedunkeltes Blau, damit der Button nicht zu sehr hervorsticht */
     background-color: light-dark(var(--turquoise-dark), hsl(from var(--turquoise-dark) h s calc(l - 13)));
     background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%);
     text-decoration: none;
@@ -1004,6 +1003,9 @@ a.back-link:visited {
 
     .event-detail-card {
         padding: 1.5rem;
+    }
+    .event-card-footer .event-link {
+        align-self: flex-end;
     }
 
     .channel-callout {
